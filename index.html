@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy 16th Birthday, Vanetta ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-stage="0">
+  <!-- Canvas Partikel Bintang & Cahaya Pastel -->
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="sky-glow" aria-hidden="true"></div>
+
+  <!-- Audio Latar (Dual-Track dengan Auto-Fallback ke ultah.mp3) -->
+  <audio id="audio-kuis" src="kuis.mp3" loop preload="auto"></audio>
+  <audio id="bg-music" src="ultah.mp3" loop preload="auto"></audio>
+
+  <!-- Tombol Kontrol Musik Melayang -->
+  <button id="music-toggle" class="music-pill" type="button" aria-label="Putar atau jeda musik latar">
+    <span class="music-bars" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </span>
+    <span id="music-label">Putar Musik</span>
+  </button>
+
+  <main class="app-container">
+    <!-- Progress Indikator Perjalanan -->
+    <header id="journey-header" class="journey-header hidden">
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+      <span id="progress-text" class="progress-text">Babak 1 dari 5</span>
+    </header>
+
+    <!-- TAHAP 0: HALAMAN PEMBUKA -->
+    <section id="screen-intro" class="screen active">
+      <div class="glass-card hero-card">
+        <span class="date-badge">15 Desember 2026 • Sweet 16</span>
+        <h1 class="serif-title">Langit Malam Ini Punya Cerita untuk <span class="highlight">Vanetta</span></h1>
+        <p class="subtitle">
+          Dari warna senja yang lembut hingga bintang-bintang yang mulai bersinar, ada perjalanan kecil sebelum membuka kejutan ulang tahunmu yang ke-16.
+        </p>
+        <button id="btn-start" class="btn-primary" type="button">
+          Mulai Perjalanan Bintang ✨
+        </button>
+      </div>
+    </section>
+
+    <!-- TAHAP 1: KUIS 1 -->
+    <section id="screen-quiz-1" class="screen">
+      <div class="glass-card">
+        <span class="step-tag">Pertanyaan 1 / 3</span>
+        <h2 class="serif-heading">Kalau ulang tahun ke-16 ini adalah sebuah langit, suasana mana yang paling menggambarkan kamu?</h2>
+        <div class="options-grid" data-quiz="quiz1">
+          <button type="button" class="option-btn" data-value="Senja Pastel Hangat (lembut, manis, dan penuh warna)">
+            <span class="opt-icon">🌅</span>
+            <span class="opt-text">
+              <strong>Senja Pastel Hangat</strong>
+              <small>Lembut, manis, dan selalu bikin nyaman</small>
+            </span>
+          </button>
+          <button type="button" class="option-btn" data-value="Langit Malam Berbintang (tenang tapi bersinar diam-diam)">
+            <span class="opt-icon">🌌</span>
+            <span class="opt-text">
+              <strong>Langit Malam Berbintang</strong>
+              <small>Tenang, misterius, tapi bersinar indah</small>
+            </span>
+          </button>
+          <button type="button" class="option-btn" data-value="Cahaya Bulan & Awan Lembut (hangat dan penuh ketenangan)">
+            <span class="opt-icon">🌙</span>
+            <span class="opt-text">
+              <strong>Cahaya Bulan & Awan Lembut</strong>
+              <small>Menenangkan dan selalu jadi tempat pulang</small>
+            </span>
+          </button>
+          <button type="button" class="option-btn" data-value="Langit Fajar Penuh Harapan (semangat baru di usia 16)">
+            <span class="opt-icon">✨</span>
+            <span class="opt-text">
+              <strong>Langit Fajar Penuh Harapan</strong>
+              <small>Cerita baru yang siap dimulai di usia 16</small>
+            </span>
+          </button>
+        </div>
+        <button id="btn-next-1" class="btn-primary" type="button" disabled>Lanjut ke Babak Berikutnya →</button>
+      </div>
+    </section>
+
+    <!-- TAHAP 2: KUIS 2 -->
+    <section id="screen-quiz-2" class="screen">
+      <div class="glass-card">
+        <span class="step-tag">Pertanyaan 2 / 3</span>
+        <h2 class="serif-heading">Hal sederhana apa yang paling gampang bikin hari kamu langsung membaik?</h2>
+        <div class="options-grid" data-quiz="quiz2">
+          <button type="button" class="option-btn" data-value="Dengerin playlist lagu favorit sambil santai">
+            <span class="opt-icon">🎧</span>
+            <span class="opt-text">
+              <strong>Playlist Lagu Favorit</strong>
+              <small>Nyalain lagu kesukaan terus nikmatin waktu sendiri</small>
+            </span>
+          </button>
+          <button type="button" class="option-btn" data-value="Ngobrol seru dan ketawa bareng orang terdekat">
+            <span class="opt-icon">💬</span>
+            <span class="opt-text">
+              <strong>Obrolan Seru & Ketawa Bareng</strong>
+              <small>Cerita random sampai lupa waktu</small>
+            </span>
+          </button>
+          <button type="button" class="option-btn" data-value="Jajanan manis atau makanan enak pas lagi capek">
+            <span class="opt-icon">🍰</span>
+            <span class="opt-text">
+              <strong>Jajanan Manis & Makanan Enak</strong>
+              <small>Mood booster paling ampuh kapan saja</small>
+            </span>
+          </button>
+          <button type="button" class="option-btn" data-value="Kejutan kecil atau pesan tulus yang nggak terduga">
+            <span class="opt-icon">💌</span>
+            <span class="opt-text">
+              <strong>Kejutan Kecil yang Tulus</strong>
+              <small>Hal-hal sederhana yang dibuat dengan niat</small>
+            </span>
+          </button>
+        </div>
+        <button id="btn-next-2" class="btn-primary" type="button" disabled>Lanjut ke Kunci Bintang →</button>
+      </div>
+    </section>
+
+    <!-- TAHAP 3: MINI-GAME 1 - TEBAK TANGGAL SPESIAL (15122010) -->
+    <section id="screen-quiz-3" class="screen">
+      <div id="passcode-card" class="glass-card">
+        <span class="step-tag">Pertanyaan 3 / 3 • Mini-Game 1</span>
+        <h2 class="serif-heading">Buka Kunci Langit Malam 🔐</h2>
+        <p class="subtitle">
+          Masukkan <strong>8 digit tanggal lahir</strong> kamu yang hari ini resmi melangkah ke usia 16 tahun!
+        </p>
+        <p class="hint-pill">Petunjuk: Format DDMMYYYY (Tanggal • Bulan • Tahun)</p>
+
+        <!-- Tampilan 8 Digit Kode -->
+        <div id="code-display" class="code-display" aria-live="polite">
+          <span class="digit-box"></span>
+          <span class="digit-box"></span>
+          <span class="digit-sep">/</span>
+          <span class="digit-box"></span>
+          <span class="digit-box"></span>
+          <span class="digit-sep">/</span>
+          <span class="digit-box"></span>
+          <span class="digit-box"></span>
+          <span class="digit-box"></span>
+          <span class="digit-box"></span>
+        </div>
+
+        <p id="code-feedback" class="code-feedback" role="status"></p>
+
+        <!-- Keypad Estetik Ramah Jempol HP -->
+        <div class="numpad" aria-label="Papan angka kode tanggal">
+          <button type="button" class="num-btn" data-num="1">1</button>
+          <button type="button" class="num-btn" data-num="2">2</button>
+          <button type="button" class="num-btn" data-num="3">3</button>
+          <button type="button" class="num-btn" data-num="4">4</button>
+          <button type="button" class="num-btn" data-num="5">5</button>
+          <button type="button" class="num-btn" data-num="6">6</button>
+          <button type="button" class="num-btn" data-num="7">7</button>
+          <button type="button" class="num-btn" data-num="8">8</button>
+          <button type="button" class="num-btn" data-num="9">9</button>
+          <button type="button" class="num-btn num-action" id="btn-clear">Hapus</button>
+          <button type="button" class="num-btn" data-num="0">0</button>
+          <button type="button" class="num-btn num-action" id="btn-backspace">⌫</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAHAP 4: MINI-GAME 2 - TANGKAP 16 BINTANG HARAPAN -->
+    <section id="screen-minigame-stars" class="screen">
+      <div class="glass-card star-game-card">
+        <span class="step-tag">Mini-Game 2 • Sweet 16</span>
+        <h2 class="serif-heading">Tangkap 16 Bintang Harapan ✨</h2>
+        <p class="subtitle">
+          Ketuk bintang-bintang yang jatuh di langit malam untuk mengumpulkan <strong>16 harapan</strong> di usiamu yang baru!
+        </p>
+
+        <div class="star-hud">
+          <span id="star-counter" class="star-counter">⭐ 0 / 16 Bintang</span>
+          <span id="star-game-msg" class="star-game-msg">Ketuk bintangnya sebelum lewat!</span>
+        </div>
+
+        <div id="star-arena" class="star-arena" aria-label="Area permainan tangkap bintang"></div>
+      </div>
+    </section>
+
+    <!-- TAHAP 5: KOTAK PESAN & PERTANYAAN (FORMSUBMIT AJAX) -->
+    <section id="screen-message" class="screen">
+      <div class="glass-card">
+        <span class="step-tag">Titip Harapan ke Bintang</span>
+        <h2 class="serif-heading">Sebelum Kartu Utama Terbuka... 🌠</h2>
+        <p class="subtitle">
+          Tuliskan harapanmu di usia ke-16 dan pesan atau pertanyaan apa pun untuk pembuat website ini. Semua jawabanmu akan langsung terkirim diam-diam!
+        </p>
+
+        <form id="wish-form" class="wish-form">
+          <div class="form-group">
+            <label for="input-wish">Harapan & doa kamu di usia 16 tahun ✨</label>
+            <textarea
+              id="input-wish"
+              name="harapan"
+              rows="3"
+              placeholder="Contoh: Semoga di umur 16 ini makin bahagia, semua impian tercapai..."
+              required
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="input-question">Pesan atau pertanyaan apa pun untuk pembuat web 💌</label>
+            <textarea
+              id="input-question"
+              name="pesan"
+              rows="3"
+              placeholder="Tulis pesan bebas, kesan setelah main kuis tadi, atau pertanyaan apa saja..."
+              required
+            ></textarea>
+          </div>
+
+          <button id="btn-submit-wish" class="btn-primary" type="submit">
+            Kirim Harapan & Buka Kejutan Utama 🎂
+          </button>
+          <p id="submit-status" class="submit-status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAHAP 6: KARTU UCAPAN UTAMA & GALERI 8 FOTO -->
+    <section id="screen-celebration" class="screen">
+      <!-- Kartu Ucapan -->
+      <article class="glass-card letter-card">
+        <div class="crown-icon" aria-hidden="true">👑✨</div>
+        <span class="date-badge">15 Desember 2026</span>
+        <h1 class="serif-title">Selamat Ulang Tahun ke-16, <span class="highlight">Vanetta!</span></h1>
+
+        <div class="letter-body">
+          <p>Hai Vanetta,</p>
+          <p>
+            Selamat datang di bab baru: <strong>Sweet Sixteen</strong>! Hari ini, tepat pada 15 Desember 2026, genap 16 tahun sejak kamu hadir dan membawa warna tersendiri bagi orang-orang di sekitarmu.
+          </p>
+          <p>
+            Semoga di usia yang baru ini, langkahmu selalu dimudahkan, senyummu tetap sehangat cahaya senja, dan setiap mimpi yang sedang kamu susun pelan-pelan menemukan jalannya untuk terwujud. Jangan pernah ragu sama dirimu sendiri, karena kamu jauh lebih hebat dari yang sering kamu kira.
+          </p>
+          <p>
+            Terima kasih sudah menjadi teman yang spesial dan selalu menyenangkan. Semoga tahun ke-16 ini dipenuhi tawa, kesehatan, dan kenangan-kenangan manis yang layak diingat selamanya.
+          </p>
+          <p class="signature">
+            Selamat ulang tahun sekali lagi, Vanetta! 🌟<br />
+            <span>— Dari seseorang yang turut merayakan harimu</span>
+          </p>
+        </div>
+      </article>
+
+      <!-- Galeri 8 Foto Kenangan (Tanpa Folder assets) -->
+      <section class="gallery-section">
+        <div class="gallery-header">
+          <h2 class="serif-heading">Galeri Bintang & Kenangan 📸</h2>
+          <p class="subtitle">Ketuk foto mana saja untuk melihat lebih dekat</p>
+        </div>
+
+        <div class="photo-grid">
+          <figure class="polaroid" data-caption="Momen manis #1 ✨">
+            <img src="foto1.jpg" alt="Kenangan Vanetta 1" loading="lazy" />
+            <figcaption>Momen #1 ✨</figcaption>
+          </figure>
+          <figure class="polaroid" data-caption="Senyum terbaikmu 🌅">
+            <img src="foto2.jpg" alt="Kenangan Vanetta 2" loading="lazy" />
+            <figcaption>Momen #2 🌅</figcaption>
+          </figure>
+          <figure class="polaroid" data-caption="Cerita seru kita 💫">
+            <img src="foto3.jpg" alt="Kenangan Vanetta 3" loading="lazy" />
+            <figcaption>Momen #3 💫</figcaption>
+          </figure>
+          <figure class="polaroid" data-caption="Hari yang tak terlupakan 🌙">
+            <img src="foto4.jpg" alt="Kenangan Vanetta 4" loading="lazy" />
+            <figcaption>Momen #4 🌙</figcaption>
+          </figure>
+          <figure class="polaroid" data-caption="Tawa di bawah langit senja 🌸">
+            <img src="foto5.jpg" alt="Kenangan Vanetta 5" loading="lazy" />
+            <figcaption>Momen #5 🌸</figcaption>
+          </figure>
+          <figure class="polaroid" data-caption="Langkah menuju 16 tahun ⭐">
+            <img src="foto6.jpg" alt="Kenangan Vanetta 6" loading="lazy" />
+            <figcaption>Momen #6 ⭐</figcaption>
+          </figure>
+          <figure class="polaroid" data-caption="Potret kebahagiaan 🎀">
+            <img src="foto7.jpg" alt="Kenangan Vanetta 7" loading="lazy" />
+            <figcaption>Momen #7 🎀</figcaption>
+          </figure>
+          <figure class="polaroid" data-caption="Sweet 16 • 15.12.2026 🎂">
+            <img src="foto8.jpg" alt="Kenangan Vanetta 8" loading="lazy" />
+            <figcaption>Sweet 16 🎂</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <footer class="footer-actions">
+        <button id="btn-replay" class="btn-secondary" type="button">Ulangi Perjalanan dari Awal ↺</button>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Lightbox Modal untuk Foto -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Pratinjau foto">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Tutup foto">✕</button>
+    <div class="lightbox-content">
+      <img id="lightbox-img" src="" alt="Foto diperbesar" />
+      <p id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
